@@ -1,0 +1,27 @@
+[Unit]
+Description=IITG campus network connectivity monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=iitg-network
+Group=iitg-network
+WorkingDirectory=/opt/iitg-network-manager
+ExecStart=/usr/bin/python3 /opt/iitg-network-manager/main.py monitor
+LoadCredential=portal-env:/opt/iitg-network-manager/.env
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target
