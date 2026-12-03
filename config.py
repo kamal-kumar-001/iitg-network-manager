@@ -16,7 +16,7 @@ def read_env_file(path=None):
     path = Path(path or env_file_path())
     try:
         lines = path.read_text().splitlines()
-    except FileNotFoundError:
+    except (FileNotFoundError, PermissionError):
         return values
     for line in lines:
         line = line.strip()
